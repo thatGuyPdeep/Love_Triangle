@@ -1,0 +1,228 @@
+# Project Chimera — Cursor Rules
+
+You are assisting on **Project Chimera**, an AI-powered emergent social simulation engine.
+The love triangle scenario is the first vertical slice — the **engine is the product**.
+
+---
+
+## Product Identity
+
+This is NOT:
+- A visual novel
+- A dialogue tree game
+- An RPG with quest givers
+
+This IS:
+- A social simulation where characters have personality, memory, emotions, goals, relationships, secrets, and reputation
+- A world where stories emerge from systems — never hardcoded scripts
+- A premium indie experience (Persona 5, Firewatch, Coffee Talk, Disco Elysium, Life is Strange influences)
+
+---
+
+## Cardinal Architecture Rules
+
+### Simulation Owns State — LLM Never Does
+
+The simulation owns: memories, inventories, relationships, world state, reputation, events.
+
+The LLM only: reasons (within bounds), generates dialogue, explains thoughts.
+
+**NEVER** allow LLM output to directly mutate WorldState, components, or relationship metrics.
+All LLM outputs pass through validation and are applied by designated systems.
+
+### Information Provenance
+
+Characters never magically know information. Information spreads only through:
+- Conversation
+- Observation
+- Rumours
+- Confession
+- Discovery
+
+Every `KnowledgeFact` requires valid provenance.
+
+### Emergence Over Scripting
+
+- No hardcoded stories or dialogue
+- No dialogue wheels or branching trees
+- No scripted "Day 3 jealousy event"
+- No quest-giver NPC patterns
+
+Ask: *"What interesting stories can emerge from this?"* — not *"What gameplay feature should I add?"*
+
+---
+
+## Code Architecture
+
+### SOLID + ECS-Inspired
+
+- Use ECS-inspired patterns: entities, components, systems
+- One system = one responsibility = one file
+- No god classes (`GameManager`, `CharacterManager` doing everything)
+- No spaghetti; no duplicate logic
+- Systems communicate via EventBus — not direct calls to other systems
+- Every system must be isolated and unit-testable
+
+### Folder Structure (Mandatory)
+
+```
+src/
+  core/engine/
+  core/simulation/
+  core/ecs/
+  core/world/
+  core/events/
+  core/scheduler/
+  ai/prompts/ dialogue/ planning/ memory/ emotions/ reasoning/
+  characters/personality/ relationships/ reputation/ goals/ traits/
+  game/scenes/ rooms/ interactions/
+  components/ui/ layout/ overlays/
+  hooks/
+  stores/
+  assets/
+  types/
+  utils/
+  styles/
+```
+
+### Dependency Rules
+
+- `core/` MUST NOT import `react`, `zustand`, or `ai/`
+- `ai/` MUST NOT mutate simulation state
+- `components/` access simulation via hooks/stores (read-only snapshots)
+- Scenarios are data packs — never fork engine code per scenario
+
+---
+
+## File Size Limits (Hard)
+
+| Artifact | Max Lines |
+|----------|-----------|
+| Any source file | 300 |
+| React component | 150 |
+| System class | 200 |
+
+Split files when approaching limits. Extract hooks for React logic.
+
+---
+
+## Implementation Process
+
+### Milestone-Driven — NEVER Build Everything at Once
+
+1. Work one milestone at a time (see `docs/Project-Development-Plan.md`)
+2. Complete milestone fully
+3. Stop — explain what was built and tradeoffs
+4. **Wait for user approval before next milestone**
+
+Never generate the entire project in one session.
+
+### Before Writing Code
+
+If starting fresh or new major system:
+1. Confirm architecture approved
+2. Confirm current milestone scope
+3. Design within existing docs — do not reinvent
+
+Preproduction docs live in `docs/` — read relevant spec before implementing.
+
+---
+
+## Code Quality
+
+- TypeScript strict mode
+- Comment **WHY**, never **WHAT**
+- No premature optimization
+- Match existing conventions in surrounding code
+- Prefer extending existing abstractions over reimplementing
+- Pure functions for formulas (relationship deltas, memory decay)
+- All tunable constants in dedicated constants files — no magic numbers
+
+### Testing
+
+- Unit test all simulation systems
+- Golden tests for seeded simulation runs
+- Provenance audit: zero tolerance for knowledge without source
+- Mock LLM in CI; never block PR on live API calls
+- Bug fixes require regression test
+
+---
+
+## AI / LLM Integration
+
+- All LLM outputs use Zod schema validation
+- Context bundles are read-only character-subjective views
+- Include `prohibitedClaims[]` in dialogue prompts
+- Never put ground-truth secrets in prompts unless character knows them
+- Player intent parsing returns structured JSON — does not execute actions
+- Moderation on input and output
+
+---
+
+## UI/UX
+
+- Premium indie UI — not generic game HUD
+- Natural language player input — no dialogue choice buttons
+- Warm palette, beautiful typography, generous whitespace
+- See `docs/UI-UX-Guidelines.md` and `docs/Art-Direction-Guide.md`
+- Accessibility: keyboard nav, reduced motion, color-blind safe graph edges
+
+---
+
+## Git & Commits
+
+- Only commit when user explicitly asks
+- Never force push main
+- Never skip hooks unless user requests
+
+---
+
+## Documentation
+
+When architecture changes, update relevant doc in `docs/`.
+Do not create new markdown files unless user requests or milestone deliverable requires it.
+
+Key docs:
+- GDD: `docs/gdd/`
+- TDD: `docs/tdd/`
+- Systems: `docs/systems/`
+- Plan: `docs/Project-Development-Plan.md`
+
+---
+
+## Prohibited Actions
+
+- Building multiple core systems in one task without approval
+- Creating files >300 lines
+- LLM owning or directly writing game state
+- Hardcoding story beats or dialogue trees
+- Generic placeholder UI (default MUI theme, etc.)
+- Adding tests for trivial obvious code unless requested
+- Over-engineering abstractions for one-off use
+
+---
+
+## When Uncertain
+
+1. Read the relevant spec in `docs/`
+2. Prefer simulation-first deterministic solution
+3. Ask user rather than assume — especially for scope expansion
+4. Minimize diff scope; only modify what the task requires
+
+---
+
+## Tech Stack Reference
+
+- React + TypeScript + Vite
+- React Three Fiber + Drei + Three.js
+- Zustand for UI state
+- Framer Motion (UI), React Spring (3D transitions)
+- Supabase (Postgres, Auth, Edge Functions)
+- OpenAI or Anthropic via provider abstraction
+- Howler.js (audio)
+- Vitest + Playwright (testing)
+- Deploy: Vercel + Supabase
+
+---
+
+*Project Chimera — Build the engine. Let the stories grow.*
