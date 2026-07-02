@@ -73,9 +73,11 @@ Work proceeds **one milestone at a time**. See [`docs/Project-Development-Plan.m
 | Milestone | Status |
 |-----------|--------|
 | PRE — Preproduction docs | ✅ Complete |
-| **M0 — Project setup** | ✅ Current |
-| M1 — ECS + World State | Pending approval |
-| M2 — Scheduler + Event Bus | Pending |
+| M0 — Project setup | ✅ Complete |
+| M1 — ECS + World State | ✅ Complete |
+| M2 — Scheduler + Event Bus | ✅ Complete |
+| **M8 — AI Layer Foundation** | ✅ Complete |
+| M9 — Dialogue Pipeline | Pending approval |
 
 ---
 

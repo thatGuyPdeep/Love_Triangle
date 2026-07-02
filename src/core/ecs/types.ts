@@ -1,11 +1,6 @@
 export type EntityId = string;
 
-export type EntityType =
-  | 'character'
-  | 'location'
-  | 'conversation'
-  | 'rumour'
-  | 'player_proxy';
+export type EntityType = 'character' | 'location' | 'conversation' | 'rumour' | 'player_proxy';
 
 export interface ComponentStore<T> {
   get(entityId: EntityId): T | undefined;

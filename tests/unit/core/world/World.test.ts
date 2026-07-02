@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { createIdentityComponent, createTransformComponent } from '@/core/ecs';
 import {
-  createIdentityComponent,
-  createTransformComponent,
   World,
   createSaveGame,
   loadWorldFromSave,
@@ -15,7 +14,7 @@ describe('World', () => {
     const world = World.createEmpty({ seed: 'test-seed' });
     const id = world.createEntity({
       type: 'character',
-      identity: createIdentityComponent({ name: 'Emma' }),
+      identity: createIdentityComponent({ characterId: 'emma', name: 'Emma' }),
       transform: createTransformComponent({ roomId: 'cafe_main' }),
     });
 
@@ -38,7 +37,7 @@ describe('World', () => {
     const world = World.createEmpty({ seed: 'round-trip' });
     world.createEntity({
       type: 'character',
-      identity: createIdentityComponent({ name: 'Jake', role: 'regular' }),
+      identity: createIdentityComponent({ characterId: 'jake', name: 'Jake', role: 'regular' }),
     });
 
     const restored = World.fromState(world.serialize());
@@ -47,12 +46,12 @@ describe('World', () => {
     expect(restored.version).toBe(world.version);
   });
 
-  it('produces stable world hashes for identical state', () => {
+  it('produces stable world hashes for identical state', async () => {
     const world = World.createEmpty({ seed: 'hash-seed' });
     world.createEntity({ type: 'character' });
 
-    const hashA = computeWorldHash(world.serialize());
-    const hashB = computeWorldHash(roundTripWorldState(world.serialize()));
+    const hashA = await computeWorldHash(world.serialize());
+    const hashB = await computeWorldHash(roundTripWorldState(world.serialize()));
 
     expect(hashA).toBe(hashB);
     expect(hashA).toHaveLength(64);
@@ -68,8 +67,11 @@ describe('World', () => {
 
     const loaded = await store.load('slot-1');
     expect(loaded).not.toBeNull();
+    if (!loaded) {
+      throw new Error('Expected save to exist');
+    }
 
-    const restored = loadWorldFromSave(loaded!);
+    const restored = loadWorldFromSave(loaded);
     expect(restored.entityCount()).toBe(1);
     expect(restored.seed).toBe('save-seed');
   });

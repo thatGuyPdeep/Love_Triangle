@@ -1,2 +1,9 @@
-export { bootstrapWorld, getActiveWorld, resetActiveWorld } from './bootstrapWorld';
 export { worldToSnapshot } from './worldToSnapshot';
+export {
+  createSimulation,
+  bootstrapSimulation,
+  getActiveSimulation,
+  getActiveWorld,
+  getActiveScenarioTitle,
+  resetActiveSimulation,
+} from './simulationSession';

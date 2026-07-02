@@ -1,0 +1,41 @@
+import type { EventBus } from '@/core/events';
+import type { World } from '@/core/world';
+import type { System, SystemContext } from '@/core/simulation/types';
+import { applyDailyDecay } from '@/characters/memory';
+
+export class MemoryDecaySystem implements System {
+  readonly id = 'memory_decay';
+  readonly priority = 200;
+  readonly phase = 'post';
+
+  private bound = false;
+
+  bind(world: World, eventBus: EventBus): void {
+    if (this.bound) {
+      return;
+    }
+
+    eventBus.subscribe('day.changed', () => {
+      this.runDecayPass(world);
+    });
+
+    this.bound = true;
+  }
+
+  execute(_context: SystemContext): void {
+    // Event-driven via bind().
+  }
+
+  private runDecayPass(world: World): void {
+    for (const [entityId, memory] of world.components.memory.query()) {
+      const personality = world.components.personality.get(entityId);
+      if (!personality) {
+        continue;
+      }
+
+      world.components.memory.set(entityId, applyDailyDecay(memory, personality));
+    }
+
+    world.bumpVersion();
+  }
+}

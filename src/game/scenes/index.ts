@@ -1,2 +1,4 @@
-/** Milestone M11 — R3F scene compositions */
-export const SCENES_MODULE = 'game/scenes' as const;
+export { GameViewport } from './GameViewport';
+export { Map2DView } from './Map2DView';
+export { SceneCanvas } from './SceneCanvas';
+export { SUNSET_CAFE_ROOMS, toWorldPosition } from './sceneConstants';

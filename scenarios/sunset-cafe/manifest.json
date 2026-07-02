@@ -1,8 +1,9 @@
 {
   "id": "sunset-cafe",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "title": "The Sunset Café Triangle",
-  "description": "First vertical slice scenario — data pack populated in M3",
+  "description": "First vertical slice — 4 characters, 3 locations, 5 days",
   "days": 5,
-  "status": "placeholder"
+  "status": "active",
+  "source": "src/game/scenarios/packs/sunset-cafe/"
 }

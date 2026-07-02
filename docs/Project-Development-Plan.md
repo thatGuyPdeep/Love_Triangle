@@ -2,7 +2,7 @@
 
 **Project:** Project Chimera (Love Triangle Vertical Slice)  
 **Version:** 1.0  
-**Status:** M0 Complete — Awaiting approval for M1  
+**Status:** M8 Complete — Awaiting approval for M9  
 **Methodology:** Milestone-driven; one system at a time; stop after each milestone  
 
 ---
@@ -116,20 +116,20 @@ M16 Polish, QA, Beta
 
 ---
 
-### M1 — ECS + World State (Week 2)
+### M1 — ECS + World State (Week 2) ✅
 
 **Scope:** Entity registry, components, WorldState, serialization stub.
 
 **Tasks:**
-- `EntityRegistry`, `ComponentStore`
-- Core component types (Identity, Transform)
-- `WorldState` with version counter
-- Save/load to IndexedDB stub
-- Unit tests for entity CRUD
+- [x] `EntityRegistry`, `ComponentStore`
+- [x] Core component types (Identity, Transform)
+- [x] `WorldState` with version counter
+- [x] Save/load to IndexedDB stub
+- [x] Unit tests for entity CRUD
 
 **Deliverables:**
-- ECS foundation with tests
-- World hash function
+- [x] ECS foundation with tests
+- [x] World hash function
 
 **Exit criteria:** Create/destroy entities; serialize/deserialize WorldState.
 
@@ -137,20 +137,20 @@ M16 Polish, QA, Beta
 
 ---
 
-### M2 — Scheduler + Event Bus (Week 3)
+### M2 — Scheduler + Event Bus (Week 3) ✅
 
 **Scope:** Time, ticks, event log, pub/sub.
 
 **Tasks:**
-- `GameClock` with phases
-- `Scheduler` (pause, step, speed)
-- `EventBus` + `EventLog`
-- `SimEvent` types (subset)
-- Tick loop bridge (no React yet)
+- [x] `GameClock` with phases
+- [x] `Scheduler` (pause, step, speed)
+- [x] `EventBus` + `EventLog`
+- [x] `SimEvent` types (subset)
+- [x] Tick loop bridge (no React yet)
 
 **Deliverables:**
-- Headless sim runs N ticks
-- Events append to log
+- [x] Headless sim runs N ticks
+- [x] Events append to log
 
 **Exit criteria:** Golden test — 100 ticks, stable hash.
 
@@ -158,19 +158,19 @@ M16 Polish, QA, Beta
 
 ---
 
-### M3 — Character Components + Scenario Loader (Week 4)
+### M3 — Character Components + Scenario Loader (Week 4) ✅
 
 **Scope:** Load Sunset Café cast from JSON; no behavior yet.
 
 **Tasks:**
-- Personality, Emotion, Goal, Secret components
-- `ScenarioLoader` + manifest schema
-- `scenarios/sunset-cafe/` data pack
-- Spawn characters in default room
+- [x] Personality, Emotion, Goal, Secret components
+- [x] `ScenarioLoader` + manifest schema
+- [x] `scenarios/sunset-cafe/` data pack
+- [x] Spawn characters in default room
 
 **Deliverables:**
-- 4 characters loaded from scenario
-- Scenario validation tests
+- [x] 4 characters loaded from scenario
+- [x] Scenario validation tests
 
 **Exit criteria:** Load scenario → 4 entities with full profiles.
 
@@ -514,10 +514,10 @@ Every milestone must satisfy:
 
 ## 10. Current Status
 
-**Phase:** M0 complete  
-**Next step:** Approve M1 — ECS + World State  
-**Blocked on:** Stakeholder approval before M1  
+**Phase:** M8 complete  
+**Next step:** Approve M9 — Dialogue Pipeline  
+**Blocked on:** Stakeholder approval before M9  
 
 ---
 
-*M0 delivered. Do not begin M1 until explicit approval is recorded.*
+*M8 delivered. Do not begin M9 until explicit approval is recorded.*

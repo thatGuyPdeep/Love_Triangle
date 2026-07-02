@@ -1,2 +1,2 @@
 export { useAppStatus } from './useAppStatus';
-export { useWorldBootstrap } from './useWorldBootstrap';
+export { useWorldBootstrap, useSimulationControls } from './useWorldBootstrap';

@@ -5,7 +5,7 @@ export class EntityRegistry {
   private nextEntityNumber = 1;
 
   create(type: EntityType): EntityId {
-    const id = `${type}_${this.nextEntityNumber}`;
+    const id = `${type}_${String(this.nextEntityNumber)}`;
     this.nextEntityNumber += 1;
     this.entities.set(id, type);
     return id;

@@ -4,20 +4,22 @@ import type { SaveStore } from './SaveStore';
 export class MemorySaveStore implements SaveStore {
   private readonly saves = new Map<string, SaveGame>();
 
-  async save(slot: string, data: SaveGame): Promise<void> {
+  save(slot: string, data: SaveGame): Promise<void> {
     this.saves.set(slot, structuredClone(data));
+    return Promise.resolve();
   }
 
-  async load(slot: string): Promise<SaveGame | null> {
+  load(slot: string): Promise<SaveGame | null> {
     const save = this.saves.get(slot);
-    return save ? structuredClone(save) : null;
+    return Promise.resolve(save ? structuredClone(save) : null);
   }
 
-  async delete(slot: string): Promise<void> {
+  delete(slot: string): Promise<void> {
     this.saves.delete(slot);
+    return Promise.resolve();
   }
 
-  async listSlots(): Promise<string[]> {
-    return [...this.saves.keys()].sort();
+  listSlots(): Promise<string[]> {
+    return Promise.resolve([...this.saves.keys()].sort());
   }
 }

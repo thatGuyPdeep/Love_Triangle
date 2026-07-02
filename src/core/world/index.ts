@@ -2,7 +2,7 @@ export { WORLD_SCHEMA_VERSION, DEFAULT_WORLD_SPEEDS } from './constants';
 export type { WorldSpeed } from './constants';
 export type { GameClockState, SaveGame, WorldState } from './types';
 export { createDefaultClock, createEmptyWorldState } from './types';
-export { World, createDemoWorld, type CreateEntityInput, type WorldOptions } from './World';
+export { World, type CreateEntityInput, type WorldOptions } from './World';
 export { computeWorldHash } from './worldHash';
 export { createSaveGame, loadWorldFromSave, roundTripWorldState } from './saveGame';
 export type { SaveStore } from './persistence/SaveStore';
